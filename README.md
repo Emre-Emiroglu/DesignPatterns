@@ -27,6 +27,12 @@ Install via UPM with git URL
 
 `https://github.com/Emre-Emiroglu/DesignPatterns.git`
 
+To install a specific version, append its tag (e.g. `#DesignPatterns-1.1.0`):
+
+`https://github.com/Emre-Emiroglu/DesignPatterns.git#DesignPatterns-1.1.0`
+
+Or download the `.unitypackage` from the [Releases](https://github.com/Emre-Emiroglu/DesignPatterns/releases) page and import it via *Assets → Import Package → Custom Package*. It is installed under `Assets/DesignPatterns/`.
+
 Clone the repository
 ```bash
 git clone https://github.com/Emre-Emiroglu/DesignPatterns.git
@@ -734,6 +740,9 @@ mkdir -p .claude/skills && cp -r Packages/com.emreemiroglu.designpatterns/Skills
 
 If the package was installed via git URL, it lives in `Library/PackageCache/com.emreemiroglu.designpatterns@<hash>/` instead;
 or clone this repository and copy the folder from there. Use `~/.claude/skills/` to make it available in all projects.
+
+> **Installed from the `.unitypackage`?** The skill is not included there: Unity does not import or export folders ending
+> with `~`. Copy `Skills~/unity-design-patterns` from this repository (or from the source code archive of the release) instead.
 
 **Claude.ai / Claude Desktop** – zip the `unity-design-patterns` folder and upload it under *Settings → Capabilities → Skills*.
 
