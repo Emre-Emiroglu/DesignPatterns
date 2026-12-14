@@ -1,0 +1,39 @@
+using DesignPatterns.Runtime.Behavioral.State;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// TODO: describe what __NAME__ does while it is active.
+    /// </summary>
+    public sealed class __NAME__ : IState<__TYPE__>
+    {
+        #region Core
+        public void Enter(__TYPE__ context)
+        {
+            // TODO: one-time setup when the state becomes active.
+        }
+
+        public void Update(__TYPE__ context)
+        {
+            // TODO: per-frame logic; request transitions through the context (e.g. context.GoTo…()).
+        }
+
+        public void Exit(__TYPE__ context)
+        {
+            // TODO: cleanup. Do not change state from here.
+        }
+        #endregion
+    }
+
+    // Owner (the context) — forwards Unity's Update to the machine:
+    //
+    // public sealed class __TYPE__ : MonoBehaviour
+    // {
+    //     private readonly StateMachine<__TYPE__> _machine = new();
+    //     private readonly __NAME__ _state = new();        // reuse state instances
+    //
+    //     private void Start() => _machine.ChangeState(_state, this);
+    //     private void Update() => _machine.Update(this);
+    // }
+}

@@ -1,0 +1,27 @@
+using DesignPatterns.Runtime.Behavioral.TemplateMethod;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Fixed sequence: OnStart → Process → OnFinish. Call Execute(context) to run it.
+    /// </summary>
+    public sealed class __NAME__ : Template<__TYPE__>
+    {
+        #region Executes
+        protected override void OnStart(__TYPE__ context)
+        {
+            // TODO: optional preparation.
+        }
+
+        protected override void Process(__TYPE__ context)
+        {
+            // TODO: main steps.
+        }
+
+        protected override void OnFinish(__TYPE__ context)
+        {
+            // TODO: optional cleanup / reporting.
+        }
+        #endregion
+    }
+}

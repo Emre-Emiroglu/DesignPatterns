@@ -1,0 +1,51 @@
+using DesignPatterns.Runtime.Behavioral.Mediator;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Event ids used with __NAME__Mediator.
+    /// </summary>
+    public static class __NAME__Events
+    {
+        public const string Example = nameof(Example);
+    }
+
+    /// <summary>
+    /// Coordinates the components of TODO without them referencing each other.
+    /// </summary>
+    public sealed class __NAME__Mediator : MonoBehaviour, IMediator
+    {
+        #region Core
+        private void Awake()
+        {
+            // TODO: call SetMediator(this) on every participant.
+        }
+
+        public void Notify(object sender, string eventId)
+        {
+            switch (eventId)
+            {
+                case __NAME__Events.Example:
+                    // TODO: react by calling other participants.
+                    break;
+            }
+        }
+        #endregion
+    }
+
+    /// <summary>
+    /// A participant. MonoBehaviours implement IMediated; plain C# classes can derive from Mediated.
+    /// </summary>
+    public sealed class __NAME__Participant : MonoBehaviour, IMediated
+    {
+        #region Fields
+        private IMediator _mediator;
+        #endregion
+
+        #region Core
+        public void SetMediator(IMediator mediator) => _mediator = mediator;
+        public void Raise() => _mediator?.Notify(this, __NAME__Events.Example);
+        #endregion
+    }
+}

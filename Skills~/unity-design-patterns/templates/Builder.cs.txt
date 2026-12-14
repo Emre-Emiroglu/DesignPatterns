@@ -1,0 +1,31 @@
+using DesignPatterns.Runtime.Creational.Builder;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Builds __TYPE__ step by step with a fluent API.
+    /// </summary>
+    public sealed class __NAME__ : Builder<__TYPE__>
+    {
+        #region Fields
+        private __TYPE__ _product = new();
+        #endregion
+
+        #region Executes
+        // TODO: one fluent method per optional part, returning this builder.
+        // public __NAME__ WithX(int value) { _product.X = value; return this; }
+        #endregion
+
+        #region Core
+        public override __TYPE__ Build()
+        {
+            // TODO: validate required parts here.
+            __TYPE__ result = _product;
+            Reset();                      // Build() does not reset on its own
+            return result;
+        }
+
+        public override void Reset() => _product = new __TYPE__();
+        #endregion
+    }
+}

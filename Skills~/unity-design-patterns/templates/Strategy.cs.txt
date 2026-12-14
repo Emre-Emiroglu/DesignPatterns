@@ -1,0 +1,18 @@
+using DesignPatterns.Runtime.Behavioral.Strategy;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// TODO: describe the algorithm. __RESULT__ cannot be void (return bool for side-effect strategies).
+    /// </summary>
+    public sealed class __NAME__ : IStrategy<__TYPE__, __RESULT__>
+    {
+        #region Core
+        public __RESULT__ Execute(__TYPE__ input)
+        {
+            // TODO: algorithm.
+            return default;
+        }
+        #endregion
+    }
+}

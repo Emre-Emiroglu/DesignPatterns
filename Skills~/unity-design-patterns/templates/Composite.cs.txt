@@ -1,0 +1,33 @@
+using DesignPatterns.Runtime.Structural.Composite;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Shared interface for leaves and groups.
+    /// </summary>
+    public interface I__NAME__
+    {
+        void Operation();
+    }
+
+    /// <summary>
+    /// A group of I__NAME__ that is itself an I__NAME__.
+    /// </summary>
+    public sealed class __NAME__Group : Composite<I__NAME__>, I__NAME__
+    {
+        #region Core
+        public override void Add(I__NAME__ child)
+        {
+            if (child == null || ReferenceEquals(child, this))
+                return;
+            base.Add(child);
+        }
+
+        public void Operation()
+        {
+            foreach (I__NAME__ child in Children)
+                child.Operation();
+        }
+        #endregion
+    }
+}

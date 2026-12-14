@@ -1,0 +1,24 @@
+using DesignPatterns.Runtime.Behavioral.ChainOfResponsibility;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Handles __TYPE__ requests that match its condition; otherwise forwards them to the next handler.
+    /// </summary>
+    public sealed class __NAME__ : Handler<__TYPE__>
+    {
+        #region Executes
+        protected override bool CanHandle(__TYPE__ request)
+        {
+            // TODO: return true when this handler is responsible for the request.
+            return false;
+        }
+
+        protected override bool Process(__TYPE__ request)
+        {
+            // TODO: handle the request. The chain stops here whatever this returns.
+            return true;
+        }
+        #endregion
+    }
+}
