@@ -7,7 +7,8 @@
   - `references/examples.md`: complete, game-oriented examples for every pattern
   - `references/selection.md`: when to use / avoid each pattern, confusable pairs, anti-patterns and DI notes
   - `templates/`: starting points for concrete classes
-- README section on using the package with AI assistants
+- README section on using the package with AI assistants (the skill is not part of the `.unitypackage`; copy it from the repository)
+- README: install instructions for a specific version tag and for the `.unitypackage`
 - `ROADMAP.md` with planned features
 
 ### Changed
@@ -19,6 +20,7 @@
 - README: Strategy example no longer uses `void` as a generic argument (invalid C#)
 - README: Builder example resets after `Build()`; Singleton usage goes through `Instance`
 - README: Decorator example now decorates behaviour; Proxy example returns the loaded texture
+- `.unitypackage`: test assembly definitions now reference the Runtime assembly shipped in the package (in 1.0.0 they pointed to a missing GUID, so the tests did not compile)
 
 ### Removed
 - N/A
