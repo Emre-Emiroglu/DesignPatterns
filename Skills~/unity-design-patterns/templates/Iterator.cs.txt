@@ -1,0 +1,29 @@
+using System.Collections.Generic;
+using DesignPatterns.Runtime.Behavioral.Iterator;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Iterates a read-only list of __TYPE__ from the first to the last element.
+    /// </summary>
+    public sealed class __NAME__ : IIterator<__TYPE__>
+    {
+        #region ReadonlyFields
+        private readonly IReadOnlyList<__TYPE__> _items;
+        #endregion
+
+        #region Fields
+        private int _index;
+        #endregion
+
+        #region Constructor
+        public __NAME__(IReadOnlyList<__TYPE__> items) => _items = items;
+        #endregion
+
+        #region Core
+        public bool HasNext() => _index < _items.Count;
+        public __TYPE__ Next() => _items[_index++];
+        public void Reset() => _index = 0;
+        #endregion
+    }
+}

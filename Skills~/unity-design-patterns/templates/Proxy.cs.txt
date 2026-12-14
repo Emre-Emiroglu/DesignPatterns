@@ -1,0 +1,29 @@
+using DesignPatterns.Runtime.Structural.Proxy;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Loads the __TYPE__ lazily on first access to Value.
+    /// </summary>
+    public sealed class __NAME__ : Proxy<__TYPE__>
+    {
+        #region ReadonlyFields
+        private readonly string _resourcePath;
+        #endregion
+
+        #region Constructor
+        public __NAME__(string resourcePath) => _resourcePath = resourcePath;
+        #endregion
+
+        #region Core
+        protected override void EnsureSubject()
+        {
+            if (Subject != null)
+                return;               // runs on every Value access: keep the fast path cheap
+
+            Subject = Resources.Load<__TYPE__>(_resourcePath);   // TODO: or your own loading / access check
+        }
+        #endregion
+    }
+}

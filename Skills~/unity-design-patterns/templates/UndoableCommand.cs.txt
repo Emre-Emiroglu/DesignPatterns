@@ -1,0 +1,30 @@
+using DesignPatterns.Runtime.Behavioral.Command;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// TODO: describe the action this command performs.
+    /// </summary>
+    public sealed class __NAME__ : IUndoableCommand
+    {
+        #region ReadonlyFields
+        private readonly __TYPE__ _receiver;
+        #endregion
+
+        #region Constructor
+        public __NAME__(__TYPE__ receiver) => _receiver = receiver;
+        #endregion
+
+        #region Core
+        public void Execute()
+        {
+            // TODO: capture the previous state needed by Undo, then apply the change.
+        }
+
+        public void Undo()
+        {
+            // TODO: restore the state captured in Execute.
+        }
+        #endregion
+    }
+}

@@ -1,0 +1,41 @@
+using DesignPatterns.Runtime.Behavioral.Memento;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Immutable snapshot of __NAME__'s state. Copy collections; never keep live references.
+    /// </summary>
+    public sealed class __NAME__Memento : IMemento
+    {
+        #region ReadonlyFields
+        // TODO: public readonly fields for every saved value.
+        #endregion
+
+        #region Constructor
+        public __NAME__Memento()
+        {
+            // TODO: copy values in.
+        }
+        #endregion
+    }
+
+    /// <summary>
+    /// TODO: the object whose state can be saved and restored.
+    /// </summary>
+    public sealed class __NAME__ : IOriginator<__NAME__Memento>
+    {
+        #region Core
+        public __NAME__Memento CreateMemento() => new();
+
+        public void Restore(__NAME__Memento memento)
+        {
+            // TODO: copy values back from the memento.
+        }
+        #endregion
+    }
+
+    // Usage:
+    //   var history = new MementoHistory<__NAME__Memento>();
+    //   history.Save(originator.CreateMemento());      // BEFORE changing state
+    //   var m = history.Undo(); if (m != null) originator.Restore(m);
+}

@@ -1,0 +1,30 @@
+using DesignPatterns.Runtime.Creational.Prototype;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Plain C# prototype. Clone() is shallow by default: deep-copy reference fields in the override.
+    /// </summary>
+    public sealed class __NAME__ : Prototype<__NAME__>
+    {
+        #region Core
+        public override __NAME__ Clone()
+        {
+            __NAME__ copy = base.Clone();
+            // TODO: copy.List = new List<…>(List);  for every list/array/mutable reference field
+            return copy;
+        }
+        #endregion
+    }
+
+    /// <summary>
+    /// ScriptableObject prototype: Clone() returns a runtime copy so the asset is never mutated.
+    /// Destroy clones when done.
+    /// </summary>
+    [CreateAssetMenu(fileName = "__NAME__Asset", menuName = "__NAMESPACE__/__NAME__Asset")]
+    public sealed class __NAME__Asset : ScriptablePrototype<__NAME__Asset>
+    {
+        // TODO: serialized fields
+    }
+}

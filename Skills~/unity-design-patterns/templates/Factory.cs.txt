@@ -1,0 +1,29 @@
+using DesignPatterns.Runtime.Creational.FactoryMethod;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Creates __TYPE__ instances. Configuration comes in through the constructor.
+    /// </summary>
+    public sealed class __NAME__ : Factory<__TYPE__>
+    {
+        #region ReadonlyFields
+        private readonly __TYPE__ _prefab;
+        private readonly Transform _parent;
+        #endregion
+
+        #region Constructor
+        public __NAME__(__TYPE__ prefab, Transform parent = null)
+        {
+            _prefab = prefab;
+            _parent = parent;
+        }
+        #endregion
+
+        #region Executes
+        // For plain C# products replace with: protected override __TYPE__ CreateInternal() => new __TYPE__();
+        protected override __TYPE__ CreateInternal() => Object.Instantiate(_prefab, _parent);
+        #endregion
+    }
+}

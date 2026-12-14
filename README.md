@@ -168,6 +168,18 @@ invoker.Undo();
 
 - **Iterator:**
 ```csharp
+public sealed class ListIterator<T> : IIterator<T>
+{
+    private readonly IReadOnlyList<T> _items;
+    private int _index;
+
+    public ListIterator(IReadOnlyList<T> items) => _items = items;
+
+    public bool HasNext() => _index < _items.Count;
+    public T Next() => _items[_index++];
+    public void Reset() => _index = 0;
+}
+
 public sealed class Inventory
 {
     private readonly List<Item> _items = new();
@@ -221,10 +233,10 @@ public sealed class PlayerState
 // Usage
 var history = new MementoHistory<PlayerState>();
 
-history.Save(new PlayerState { Health = 100 });
-history.Save(new PlayerState { Health = 50 });
+history.Save(new PlayerState { Health = 100 }); // save before changing state
+player.Health = 50;
 
-PlayerState previous = history.Undo(); // Health = 100
+PlayerState previous = history.Undo(); // Health = 100 (the most recently saved snapshot)
 ```
 
 - **Observer:** For event-based and decoupled communication, the [SignalBus](https://github.com/Emre-Emiroglu/SignalBus) package is recommended.
@@ -271,19 +283,22 @@ stateMachine.ChangeState(new AttackState(), player);
 
 - **Strategy:**
 ```csharp
-public sealed class AggressiveStrategy : IStrategy<Player, void>
+// TResult cannot be void; return a value (e.g. whether the strategy acted)
+public sealed class AggressiveStrategy : IStrategy<Player, bool>
 {
-    public void Execute(Player player)
+    public bool Execute(Player player)
     {
         player.Attack();
+        return true;
     }
 }
 
-public sealed class DefensiveStrategy : IStrategy<Player, void>
+public sealed class DefensiveStrategy : IStrategy<Player, bool>
 {
-    public void Execute(Player player)
+    public bool Execute(Player player)
     {
         player.Defend();
+        return true;
     }
 }
 ```
@@ -390,12 +405,18 @@ public sealed class WarriorBuilder : Builder<Character>
         return this;
     }
 
-    public override Character Build() => _character;
+    public override Character Build()
+    {
+        Character result = _character;
+        Reset(); // Build() does not reset the builder by itself
+        return result;
+    }
+
     public override void Reset() => _character = new Character();
 }
 
 //Usage
-Character _warrior = new WarriorBuilder().WithHealth(50).WithDamage(10).Build();
+Character warrior = new WarriorBuilder().WithHealth(50).WithDamage(10).Build();
 ```
 
 - **Factory Method:**
@@ -446,8 +467,8 @@ public sealed class AudioManager : PersistentMonoSingleton<AudioManager>
 
 // Usage
 GameSettings.Instance.Volume = 5;
-GameManager.StartGame();
-AudioManager.PlayMusic();
+GameManager.Instance.StartGame();
+AudioManager.Instance.PlayMusic();
 ```
 
 ### Structural Patterns
@@ -504,13 +525,26 @@ panel.Add(new UIElement()); // Icon
 
 - **Decorator:**
 ```csharp
-public sealed class HealthDecorator : Decorator<int>
+public interface IWeapon
 {
-    public HealthDecorator(int value) : base(value) { }
+    int Damage { get; }
+}
+
+public sealed class Sword : IWeapon
+{
+    public int Damage => 10;
+}
+
+public sealed class FireEnchantment : Decorator<IWeapon>, IWeapon
+{
+    public FireEnchantment(IWeapon inner) : base(inner) { }
+
+    public int Damage => Inner.Damage + 5;
 }
 
 // Usage
-int health = new HealthDecorator(100).Value;
+IWeapon weapon = new FireEnchantment(new Sword());
+int damage = weapon.Damage; // 15
 ```
 
 - **Facade:**
@@ -581,7 +615,7 @@ public sealed class TextureProxy : Proxy<Texture>
     }
     private Texture LoadTexture()
     {
-        // Load texture from disk
+        return Resources.Load<Texture>("Textures/Hero"); // Load texture on first access
     }
 }
 
@@ -677,6 +711,37 @@ Use patterns consciously, refactor fearlessly, and keep systems simple.
 The package includes:
 - EditMode tests to validate pattern intent
 - PlayMode tests written only for `MonoSingleton` and `PersistentMonoSingleton`
+
+## Using with AI assistants (Claude Skill)
+The package ships an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) in
+`Skills~/unity-design-patterns/` that teaches AI coding assistants (Claude Code, Claude.ai, etc.) how to pick the right
+pattern for a problem (or advise against one), implement it on top of this package's base types, respect each type's
+semantics and Unity pitfalls, and write tests for it.
+(The `~` suffix makes Unity ignore the folder, so it adds nothing to your project build.)
+
+The skill contains:
+- `SKILL.md` – rules, workflow, pattern decision table and common mistakes
+- `references/api.md` – every type, member, namespace and edge case
+- `references/examples.md` – complete, game-oriented examples for all patterns
+- `references/selection.md` – when to use / avoid each pattern, confusable pairs and anti-patterns
+- `templates/` – starting points for the concrete classes you write
+
+**Claude Code** – copy the folder into your Unity project's skills directory:
+
+```bash
+mkdir -p .claude/skills && cp -r Packages/com.emreemiroglu.designpatterns/Skills~/unity-design-patterns .claude/skills/
+```
+
+If the package was installed via git URL, it lives in `Library/PackageCache/com.emreemiroglu.designpatterns@<hash>/` instead;
+or clone this repository and copy the folder from there. Use `~/.claude/skills/` to make it available in all projects.
+
+**Claude.ai / Claude Desktop** – zip the `unity-design-patterns` folder and upload it under *Settings → Capabilities → Skills*.
+
+Then just ask, e.g. *"Add undo/redo to the level editor"*, *"Turn the enemy AI switch into a state machine"* or
+*"Is a singleton a good idea for my inventory?"*.
+
+## Roadmap
+Planned features for upcoming versions are listed in [ROADMAP.md](ROADMAP.md).
 
 ## Acknowledgments
 Special thanks to [Refactoring Guru](https://refactoring.guru/design-patterns) and the Unity community for their invaluable resources and tools.

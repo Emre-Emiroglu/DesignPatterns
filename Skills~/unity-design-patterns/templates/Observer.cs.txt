@@ -1,0 +1,53 @@
+using DesignPatterns.Runtime.Behavioral.Observer;
+using UnityEngine;
+// If this file needs `using System;`, alias the observer interface to avoid CS0104:
+// using I__NAME__Observer = DesignPatterns.Runtime.Behavioral.Observer.IObserver<__TYPE__>;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Notifies observers whenever its __TYPE__ value changes.
+    /// </summary>
+    public sealed class __NAME__ : Subject<__TYPE__>
+    {
+        #region Properties
+        public __TYPE__ Value { get; private set; }
+        #endregion
+
+        #region Core
+        public void Set(__TYPE__ value)
+        {
+            Value = value;
+            Notify(value);
+        }
+        #endregion
+    }
+
+    /// <summary>
+    /// Reacts to __NAME__ changes. Subscribes while enabled.
+    /// </summary>
+    public sealed class __NAME__Listener : MonoBehaviour, IObserver<__TYPE__>
+    {
+        #region Fields
+        private __NAME__ _subject;
+        #endregion
+
+        #region Core
+        public void Bind(__NAME__ subject)
+        {
+            _subject?.Unsubscribe(this);
+            _subject = subject;
+            if (isActiveAndEnabled)
+                _subject.Subscribe(this);
+        }
+
+        private void OnEnable() => _subject?.Subscribe(this);
+        private void OnDisable() => _subject?.Unsubscribe(this);
+
+        public void OnNotified(__TYPE__ data)
+        {
+            // TODO: react. Do not (un)subscribe from here — Subject.Notify iterates the live list.
+        }
+        #endregion
+    }
+}

@@ -1,0 +1,30 @@
+using DesignPatterns.Runtime.Structural.Flyweight;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Shared, immutable (intrinsic) data for every object with the same key.
+    /// Per-object (extrinsic) data stays in the objects that reference it.
+    /// </summary>
+    public sealed class __NAME__ : IFlyweight<__TYPE__>
+    {
+        #region Properties
+        public __TYPE__ Key { get; }
+        // TODO: read-only shared data (sprite, mesh, stats…)
+        #endregion
+
+        #region Constructor
+        public __NAME__(__TYPE__ key) => Key = key;
+        #endregion
+    }
+
+    /// <summary>
+    /// Returns one cached __NAME__ per key (never evicts).
+    /// </summary>
+    public sealed class __NAME__Factory : FlyweightFactory<__TYPE__, __NAME__>
+    {
+        #region Core
+        protected override __NAME__ Create(__TYPE__ key) => new(key);
+        #endregion
+    }
+}

@@ -1,0 +1,19 @@
+using DesignPatterns.Runtime.Structural.Decorator;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Wraps an __TYPE__ and adds behaviour. Implements __TYPE__ so decorators can be stacked.
+    /// </summary>
+    public sealed class __NAME__ : Decorator<__TYPE__>, __TYPE__
+    {
+        #region Constructor
+        public __NAME__(__TYPE__ inner) : base(inner) { }
+        #endregion
+
+        #region Core
+        // TODO: implement every __TYPE__ member: forward to Inner and add behaviour.
+        // public int Damage => Inner.Damage + 5;
+        #endregion
+    }
+}

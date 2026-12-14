@@ -1,0 +1,22 @@
+using DesignPatterns.Runtime.Creational.Singleton;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Scene-wide single instance. The component must exist in the scene: Instance never creates it.
+    /// Use PersistentMonoSingleton&lt;__NAME__&gt; instead to survive scene loads (root GameObject only).
+    /// </summary>
+    public sealed class __NAME__ : MonoSingleton<__NAME__>
+    {
+        #region Core
+        protected override void Awake()
+        {
+            base.Awake();
+            if (Instance != this)
+                return;               // duplicate, being destroyed
+
+            // TODO: initialization
+        }
+        #endregion
+    }
+}

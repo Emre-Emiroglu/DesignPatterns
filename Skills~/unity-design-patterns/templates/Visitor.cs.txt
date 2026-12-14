@@ -1,0 +1,27 @@
+using DesignPatterns.Runtime.Behavioral.Visitor;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// An operation applied to every __TYPE__ element without changing the element classes.
+    /// </summary>
+    public sealed class __NAME__ : IVisitor<__TYPE__>
+    {
+        #region Core
+        public void Visit(__TYPE__ element)
+        {
+            // Single dispatch: branch on the concrete type when behaviour differs.
+            switch (element)
+            {
+                // case ConcreteA a: … break;
+                default:
+                    // TODO
+                    break;
+            }
+        }
+        #endregion
+    }
+
+    // Elements:  public sealed class ConcreteA : __TYPE__ { public void Accept(IVisitor<__TYPE__> v) => v.Visit(this); }
+    // where      public interface __TYPE__ : IVisitable<__TYPE__> { }
+}
